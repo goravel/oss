@@ -13,6 +13,8 @@ env:
 jobs:
   ubuntu:
     runs-on: ubuntu-latest
+    env:
+      GOTOOLCHAIN: local
     strategy:
       matrix:
         go: ["1.26", "1.27"]
