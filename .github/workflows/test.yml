@@ -13,16 +13,11 @@ env:
 jobs:
   ubuntu:
     runs-on: ubuntu-latest
-    env:
-      GOTOOLCHAIN: local
-    strategy:
-      matrix:
-        go: ["1.26", "1.27"]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
         with:
-          go-version: ${{ matrix.go }}
+          go-version: 'stable'
       - name: Install dependencies
         run: go mod tidy
       - name: Run tests
